@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Signatures du Chef - Resto Ravinala</title>
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --chef-green: #0a1f16;
+            --gold: #c5a059;
+            --soft-white: #fafafa;
+            --text-gray: #4a4a4a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--soft-white);
+            color: var(--chef-green);
+            font-family: 'Montserrat', sans-serif;
+            padding: 40px 20px;
+        }
+
+        .header-gastronomy {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .header-gastronomy h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .header-gastronomy .divider {
+            width: 80px;
+            height: 2px;
+            background: var(--gold);
+            margin: 20px auto;
+        }
+
+        .header-gastronomy p {
+            font-weight: 300;
+            font-size: 1rem;
+            letter-spacing: 4px;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .spec-card {
+            background: white;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            border: 1px solid rgba(0,0,0,0.03);
+            overflow: hidden;
+        }
+
+        .spec-card:hover {
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+            transform: translateY(-10px);
+        }
+
+        .signature-tag {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+            background: var(--chef-green);
+            color: var(--gold);
+            padding: 8px 15px;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1px solid var(--gold);
+        }
+
+        .img-box {
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+            transition: transform 1.2s ease, opacity 0.8s ease;
+        }
+
+        .spec-card:hover .img-box img {
+            transform: scale(1.1);
+            opacity: 1;
+        }
+
+        .spec-info {
+            padding: 35px;
+            text-align: center;
+        }
+
+        .spec-info h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .line {
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+            margin: 15px auto;
+        }
+
+        .spec-info p {
+            font-size: 0.9rem;
+            line-height: 1.8;
+            color: var(--text-gray);
+            margin-bottom: 25px;
+            font-style: italic;
+            height: 80px;
+        }
+
+        .spec-price {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .img-box { height: 280px; }
+            .spec-info p { height: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-gastronomy">
+        <p>L'Excellence Culinaire</p>
+        <h1>Signatures du Chef</h1>
+        <div class="divider"></div>
+        <p>Une expérience sensorielle unique</p>
+    </header>
+
+    <div class="spec-grid">
+        
+        <!-- Plat 1 -->
+        <article class="spec-card">
+            <span class="signature-tag">Terre</span>
+            <div class="img-box">
+                <img src="123.jpg" alt="Filet de Boeuf">
+            </div>
+            <div class="spec-info">
+                <h2>Cœur de Filet Rossini</h2>
+                <div class="line"></div>
+                <p>"Filet de bœuf d'exception, médaillon de foie gras poêlé, truffe noire et réduction de jus corsé au porto."</p>
+                <div class="spec-price">45.000 Ar</div>
+            </div>
+        </article>
+
+        <!-- Plat 2 -->
+        <article class="spec-card">
+            <span class="signature-tag">Mer</span>
+            <div class="img-box">
+                <img src="pp.jpg" alt="Saumon">
+            </div>
+            <div class="spec-info">
+                <h2>Saumon en Papillote Royale</h2>
+                <div class="line"></div>
+                <p>"Pavé de saumon sauvage, zestes de combava, petits légumes croquants et émulsion de beurre blanc au champagne."</p>
+                <div class="spec-price">38.000 Ar</div>
+            </div>
+        </article>
+
+        <!-- Plat 3 -->
+        <article class="spec-card">
+            <span class="signature-tag">Forêt</span>
+            <div class="img-box">
+                <img src="riz.jpg" alt="Risotto">
+            </div>
+            <div class="spec-info">
+                <h2>Risotto aux Cèpes Sauvages</h2>
+                <div class="line"></div>
+                <p>"Riz Carnaroli onctueux, duetto de champignons des bois, copeaux de parmesan 24 mois et huile de noisette."</p>
+                <div class="spec-price">32.000 Ar</div>
+            </div>
+        </article>
+
+        <!-- Plat 4 -->
+        <article class="spec-card">
+            <span class="signature-tag">Douceur</span>
+            <div class="img-box">
+                <img src="sphere.jpg" alt="Dessert Chocolat">
+            </div>
+            <div class="spec-info">
+                <h2>Sphère Chocolat Intense</h2>
+                <div class="line"></div>
+                <p>"Cacao grand cru, cœur fondant praliné, coulis de fruits rouges chaud et éclats de pistaches d'Iran."</p>
+                <div class="spec-price">25.000 Ar</div><!-- Adikao ary apetaho eo amin'ny toerana tianao hisy azy ity -->
+<a href="index.html" style="
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #8B4513;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-family: sans-serif;
+    font-weight: bold;">
+    Retour à l'accueil
+</a>
+
+            </div>
+        </article>
+ 
+    </div>
+
+</body>
+</html>

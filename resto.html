@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resto Ravinala - Menu Interactif</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* --- FOND MAZAVA (LIGHT MODE) --- */
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            padding-bottom: 100px;
+        }
+
+        header {
+            padding: 30px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: 900;
+            color: #0071c2; /* Manga mazava */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* --- LOGIQUE TABS --- */
+        input[name="menu-tab"] {
+            display: none;
+        }
+
+        .top-nav {
+            display: flex;
+            gap: 12px;
+            padding: 10px 20px;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+            justify-content: center; /* Centré amin'ny PC */
+        }
+
+        /* Raha amin'ny finday dia miala eo am-povoany */
+        @media (max-width: 600px) {
+            .top-nav { justify-content: flex-start; }
+        }
+
+        .nav-label {
+            padding: 10px 25px;
+            background: white;
+            border: 1.5px solid #ddd;
+            border-radius: 25px;
+            font-size: 14px;
+            color: #555;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        /* Loko rehefa voafidy (Rose & Blue) */
+        #tab-plats:checked ~ .top-nav [for="tab-plats"],
+        #tab-boissons:checked ~ .top-nav [for="tab-boissons"],
+        #tab-desserts:checked ~ .top-nav [for="tab-desserts"],
+        #tab-emporter:checked ~ .top-nav [for="tab-emporter"] {
+            background-color: #ff0080; /* Rose */
+            color: white;
+            border-color: #ff0080;
+            font-weight: bold;
+            transform: translateY(-2px);
+        }
+
+        /* --- GALLERY REPROSIVE + SCALE --- */
+        .gallery-container {
+            padding: 20px;
+            display: none;
+            /* Auto-fit: mifanaraka amin'ny ecran rehetra */
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+            gap: 15px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Container ho an'ny sary mba hiasan'ny scale */
+        .img-box {
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            height: 150px;
+        }
+
+        .gallery-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease; /* Animation scale */
+            cursor: pointer;
+        }
+
+        /* SCALE EFFECT: Mihalehibe ny sary rehefa mampiasa souris */
+        .img-box:hover img {
+            transform: scale(1.2);
+        }
+
+        #tab-plats:checked ~ .gallery-plats,
+        #tab-boissons:checked ~ .gallery-boissons,
+        #tab-desserts:checked ~ .gallery-desserts,
+        #tab-emporter:checked ~ .gallery-emporter {
+            display: grid;
+        }
+
+        /* --- RECHERCHE MAZAVA --- */
+        .search-section { padding: 20px; max-width: 500px; margin: 0 auto; }
+        .search-box {
+            background: white;
+            border: 2px solid #0071c2;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        .input-group {
+            display: flex;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            gap: 10px;
+            align-items: center;
+        }
+        input { background: none; border: none; color: #333; outline: none; width: 100%; }
+        
+        .search-btn {
+            background: #0071c2;
+            color: white;
+            border: none;
+            padding: 18px;
+            width: 100%;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .search-btn:hover { background: #ff0080; }
+
+        /* --- FOOTER MAZAVA --- */
+        footer {
+            
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            z-index: 100;
+        }
+
+        .footer-link {
+            
+            font-size:5px 
+            text-decoration: none;
+            color:#1562ff;
+            font-size: 12px;
+            text-align: center;
+        }
+        .footer-link.active { color: #0071c2; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <header>Resto Ravinala</header>
+
+    <!-- 1. Logique Radio -->
+    <input type="radio" id="tab-plats" name="menu-tab" checked>
+    <input type="radio" id="tab-boissons" name="menu-tab">
+    <input type="radio" id="tab-desserts" name="menu-tab">
+    <input type="radio" id="tab-emporter" name="menu-tab">
+
+    <!-- 2. Menu Ambony -->
+    <nav class="top-nav">
+        <label for="tab-plats" class="nav-label">🍲 Plats</label>
+        <label for="tab-boissons" class="nav-label">🍹 Boissons</label>
+        <label for="tab-desserts" class="nav-label">🍰 Desserts</label>
+        <label for="tab-emporter" class="nav-label">🥡 À emporter</label>
+    </nav>
+
+    <!-- 3. Galleries (Misy div .img-box ho an'ny Scale) -->
+    <div class="gallery-container gallery-plats">
+        <div class="img-box"><img src="ravitoto1.jpg" alt="Plat 1"></div>
+        <div class="img-box"><img src="2mzv.jpg" alt="Plat 2"></div>
+        <div class="img-box"><img src="poulet.jpg" alt="Plat 3"></div>
+        <div class="img-box"><img src="camaro.jpg" alt="Plat 4"></div>
+    </div>
+
+    <div class="gallery-container gallery-boissons">
+        <div class="img-box"><img src="or.jpg" alt="Jus"></div>
+        <div class="img-box"><img src="photo1.jpg" alt="Cocktail"></div>
+        <div class="img-box"><img src="Brume.jpg" alt="Café"></div>
+        <div class="img-box"><img src="lagon.jpg" alt="Vin"></div>
+    </div>
+
+    <div class="gallery-container gallery-desserts">
+        <div class="img-box"><img src="ananas.jpg" alt="Gateau"></div>
+        <div class="img-box"><img src="dessert.jpg" alt="Chocolat"></div>
+        <div class="img-box"><img src="dessert 1.jpg" alt="Fraise"></div>
+        <div class="img-box"><img src="des.jpg" alt="Glace"></div>
+    </div>
+
+    <!-- 4. Recherche -->
+    <main class="search-section">
+        <div class="search-box">
+            <div class="input-group">🔍 <input type="text" placeholder="Que recherchez-vous ?"></div>
+            <div class="input-group">📅 <input type="text" placeholder="Quand ?"></div>
+            <div class="input-group">👤 <input type="text" placeholder="Combien de personnes ?"></div>
+            <button class="search-btn">VOIR LE MENU</button>
+        </div>
+    </main>
+<!-- Adikao ary apetaho eo amin'ny toerana tianao hisy azy ity -->
+<a href="index.html" style="
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #8B4513;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-family: sans-serif;
+    font-weight: bold;">
+    Retour à l'accueil
+</a>
+
+    <!-- 5. Footer -->
+    <footer>
+        <a href="accueil.html" class="footer-link active">🏠<br>Accueil</a>
+     
+        <a href="Spécial.html" class="footer-link">🦞<br>spécialités du chefs</a>
+        <a href="membres.html" class="footer-link">👤<br>Membres</a>
+    </footer>
+
+</body>
+</html>

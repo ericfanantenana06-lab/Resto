@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Spécialités - Resto Ravinala</title>
+    <style>
+        :root {
+            /* Loko vaovao: Rose sy Manga */
+            --rose-bg: #fff0f5; /* Mavokely mazava be ho an'ny aoriana */
+            --accent-pink: #ff0080; /* Rose matanjaka */
+            --primary-blue: #0071c2; /* Manga ho an'ny soratra sasany */
+            --white: #ffffff;
+            --text-dark: #2d3436;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* LOKO ROSE ARIERA */
+            background-color: var(--rose-bg);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .menu-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .menu-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .menu-header h2 {
+            color: var(--accent-pink);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .menu-header p {
+            color: #666;
+            font-style: italic;
+        }
+
+        /* --- GRILLE MIREHAKA (ECRAN REHETRA) --- */
+        .menu-grid {
+            display: grid;
+            /* Auto-fit: mitombo na mihena arakaraka ny ecran (PC, Tablette, Mobile) */
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* --- CARTE --- */
+        .menu-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #eee;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 0, 128, 0.1);
+        }
+
+        /* --- SCALE IMAGE EFFECT --- */
+        .img-wrapper {
+            width: 100%;
+            height: 220px;
+            overflow: hidden; /* Tsy maintsy misy an'ity mba tsy hivoaka ny sary rehefa mi-scale */
+            border-bottom: 4px solid var(--accent-pink);
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s ease; /* Animation scale */
+        }
+
+        /* Rehefa manatona ny souris dia mi-scale ny sary */
+        .menu-card:hover .menu-img {
+            transform: scale(1.15);
+        }
+
+        .menu-info {
+            padding: 25px;
+        }
+
+        .menu-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .menu-title h3 {
+            margin: 0;
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+        }
+
+        .price {
+            background: var(--accent-pink);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .description {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.6;
+            height: 70px; /* Mba hitovy tantana ny andalana */
+            overflow: hidden;
+        }
+
+        .btn-commander {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: transparent;
+            color: var(--accent-pink);
+            border: 2px solid var(--accent-pink);
+            margin-top: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .btn-commander:hover {
+            background: var(--accent-pink);
+            color: white;
+        }
+
+        /* --- FOOTER --- */
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 50px;
+            color: #888;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .back-link:hover { color: var(--primary-blue); }
+
+        /* Mobile Adjustments */
+        @media (max-width: 600px) {
+            header h2 { font-size: 1.6rem; }
+            .menu-grid { gap: 15px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="menu-container">
+        <div class="menu-header">
+            <h2>Nos Spécialités Malgaches</h2>
+            <p>Découvrez les saveurs authentiques de la Grande Île</p>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Plat 1 -->
+            <div class="menu-card">
+                <div class="img-wrapper">
+                    <div class="menu-img" style="background-image: url('2mzv.jpg');"></div>
+                </div>
+                <div class="menu-info">
+                    <div class="menu-title">
+                        <h3>Romazava Royal</h3>
+                        <span class="price">15.000 Ar</span>
+                    </div>
+                    <p class="description">Bouillon traditionnel aux brèdes mafana, viande de bœuf tendre et gingembre. Servi avec du riz blanc.</p>
+                    <button class="btn-commander">Commander</button>
+                </div>
+            </div>
+
+            <!-- Plat 2 -->
+            <div class="menu-card">
+                <div class="img-wrapper">
+                    <div class="menu-img" style="background-image: url('ravitoto1.jpg');"></div>
+                </div>
+                <div class="menu-info">
+                    <div class="menu-title">
+                        <h3>Ravitoto sy Henakisoa</h3>
+                        <span class="price">12.000 Ar</span>
+                    </div>
+                    <p class="description">Feuilles de manioc pilées et mijotées avec de la viande de porc grasse. Un classique riche en saveurs.</p>
+                    <button class="btn-commander">Commander</button>
+                </div>
+            </div>
+
+            <!-- Plat 3 -->
+            <div class="menu-card">
+                <div class="img-wrapper">
+                    <div class="menu-img" style="background-image: url('zebus.jpg');"></div>
+                </div>
+                <div class="menu-info">
+                    <div class="menu-title">
+                        <h3>Hen'omby Ritra</h3>
+                        <span class="price">14.000 Ar</span>
+                    </div>
+                    <p class="description">Bœuf braisé à la malgache, cuit lentement jusqu'à réduction complète du jus pour une tendreté absolue.</p>
+                    <button class="btn-commander">Commander</button>
+                </div>
+            </div>
+
+            <!-- Plat 4 -->
+            <div class="menu-card">
+                <div class="img-wrapper">
+                    <div class="menu-img" style="background-image: url('koba.jpg');"></div>
+                </div>
+                <div class="menu-info">
+                    <div class="menu-title">
+                        <h3>Koba Ravinala</h3>
+                        <span class="price">5.000 Ar</span>
+                    </div>
+                    <p class="description">Le célèbre gâteau de riz et cacahuètes, cuit à la vapeur dans des feuilles de bananier.</p>
+                    <button class="btn-commander">Commander</button>
+                </div>
+            </div>
+        </div>
+
+        <a href="index.html" class="back-link">⬅ Retour à la page d'accueil</a>
+    </div>
+
+</body>
+</html>
+

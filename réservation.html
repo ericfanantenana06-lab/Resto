@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservation - Resto Ravinala</title>
+    <style>
+        :root {
+            --primary: #ffb700; /* Volamena Ravinala */
+            --secondary: #ff8800; 
+            --bg-dark: #121212;
+            --card-bg: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            align-items: center;
+        }
+
+        .container {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 550px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(255, 183, 0, 0.1);
+            border: 1px solid rgba(255, 183, 0, 0.2);
+            box-sizing: border-box;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin: 0;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: #ccc;
+            margin-top: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .col { flex: 1; }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #333;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background-color: #252525;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            background-color: #2a2a2a;
+            outline: none;
+            box-shadow: 0 0 8px rgba(255, 183, 0, 0.2);
+        }
+
+        /* Loko an'ny daty (icon fotsy) */
+        input[type="date"]::-webkit-calendar-picker-indicator,
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: black;
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 183, 0, 0.3);
+            filter: brightness(1.1);
+        }
+
+        /* Bouton Retour */
+        .navigation-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn-retour-final {
+            display: inline-block;
+            color: #888;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+            padding: 10px;
+        }
+
+        .btn-retour-final:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin: 0 10px;
+            color: #888;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 500px) {
+            .row { flex-direction: column; gap: 0; }
+            .container { padding: 20px; }
+            h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Resto Ravinala</h1>
+        <p class="subtitle">Réservez votre table d'exception</p>
+    </header>
+
+    <form action="#" method="POST">
+        <!-- Nom & Prénom -->
+        <div class="form-group">
+            <label>Nom complet</label>
+            <input type="text" name="nom" placeholder="Ex: ERIC Fanantenana" required>
+        </div>
+
+        <!-- Phone & Email -->
+        <div class="row">
+            <div class="form-group col">
+                <label>Téléphone / WhatsApp</label>
+                <input type="tel" name="tel" placeholder="+261 -- -- --- --" required>
+            </div>
+            <div class="form-group col">
+                <label>Nombre de couverts</label>
+                <select name="personnes">
+                    <option value="1">1 Personne</option>
+                    <option value="2" selected>2 Personnes</option>
+                    <option value="4">4 Personnes</option>
+                    <option value="6">6 Personnes</option>
+                    <option value="groupe">Plus de 6 (Groupe)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Date & Heure -->
+        <div class="row">
+            <div class="form-group col">
+                <label>Date</label>
+                <input type="date" name="date" required>
+            </div>
+            <div class="form-group col">
+                <label>Heure</label>
+                <input type="time" name="heure" required>
+            </div>
+        </div>
+
+        <!-- Emplacement -->
+        <div class="form-group">
+            <label>Préférence d'emplacement</label>
+            <select name="emplacement">
+                <option value="salle">Salle climatisée</option>
+                <option value="terrasse">Terrasse (Vue mer)</option>
+                <option value="vip">Espace VIP</option>
+                <option value="jardin">Côté Jardin</option>
+            </select>
+        </div>
+
+        <!-- Message -->
+        <div class="form-group">
+            <label>Occasion spéciale ou régime particulier</label>
+            <textarea name="message" rows="3" placeholder="Ex: Anniversaire, Allergies, Table calme..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Confirmer ma réservation</button>
+    </form>
+    
+    <div class="navigation-container">
+        <a href="resto.html" class="btn-retour-final">⬅ Retour au menu principal</a>
+    </div>
+
+    <div class="social-links">
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">Contact</a>
+    </div>
+</div>
+
+</body>
+</html>

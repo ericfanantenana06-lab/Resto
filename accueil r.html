@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Restaurant Élégant</title>
+<style>
+/* GLOBAL */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+body{
+    background:#fefefe;
+}
+
+/* NAVBAR SIMPLE FIXE (STICKY) */
+nav{
+    background:#ffd180;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+nav ul{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:15px 10px;
+    list-style:none;
+}
+nav ul li a{
+    text-decoration:none;
+    color:#333;
+    font-weight:bold;
+    padding:8px 12px;
+    border-radius:5px;
+    transition:0.3s;
+}
+nav ul li a:hover{
+    background:#fff3e0;
+    color:#d35400;
+}
+
+/* HERO IMAGE */
+.hero{
+    background:url("https://images.unsplash.com/photo-1504674900247-0877df9cc836");
+    background-size:cover;
+    background-position:center;
+    height:350px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:36px;
+    font-weight:bold;
+    text-align:center;
+    text-shadow:2px 2px 6px rgba(0,0,0,0.5);
+    margin-bottom:30px;
+    border-radius:12px;
+}
+
+/* ACCUEIL */
+#accueil{
+    padding:40px 20px;
+    text-align:center;
+    background:#fff;
+}
+#accueil h2{
+    font-size:32px;
+    color:#d35400;
+    margin-bottom:15px;
+}
+#accueil p{
+    font-size:16px;
+    color:#555;
+    margin-bottom:20px;
+}
+#accueil img{
+    width:80%;
+    max-width:800px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    margin-top:20px;
+}
+
+/* MENU SECTION */
+#menu{
+    padding:40px 20px;
+    text-align:center;
+    background:#fff;
+}
+#menu h2{
+    font-size:32px;
+    color:#d35400;
+    margin-bottom:15px;
+}
+#menu p{
+    font-size:16px;
+    color:#555;
+    margin-bottom:30px;
+}
+#menu .cards{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+#menu .card{
+    background:white;
+    width:250px;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+#menu .card:hover{
+    transform:scale(1.05);
+}
+#menu .card img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+}
+#menu .card h3{
+    padding:10px;
+    color:#d35400;
+    font-size:18px;
+}
+#menu .card p{
+    padding:10px;
+    color:#555;
+    font-size:14px;
+}
+
+/* GALERIE / PHOTOS */
+#galerie{
+    padding:40px 20px;
+    text-align:center;
+    background:#f4f4f4;
+}
+#galerie h2{
+    font-size:32px;
+    color:#d35400;
+    margin-bottom:20px;
+}
+#galerie .cards{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+#galerie .card{
+    background:white;
+    width:250px;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+#galerie .card:hover{
+    transform:scale(1.05);
+}
+#galerie .card img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+}
+#galerie .card h3{
+    padding:10px;
+    color:#d35400;
+}
+
+/* CONTACT */
+#contact{
+    padding:40px 20px;
+    text-align:center;
+    background:#fff;
+}
+#contact h2{
+    font-size:32px;
+    color:#d35400;
+    margin-bottom:15px;
+}
+#contact p{
+    font-size:16px;
+    color:#555;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:20px;
+    background:#ffd180;
+    color:#333;
+    font-weight:bold;
+}
+
+/* RESPONSIVE TABLET */
+@media(max-width:900px){
+    .hero{height:280px; font-size:30px;}
+    #menu .card, #galerie .card, #accueil .card{width:45%;}
+}
+
+/* RESPONSIVE MOBILE */
+@media(max-width:600px){
+    nav ul{
+        flex-direction:column;
+        padding:10px 5px;
+    }
+    nav ul li{
+        width:100%;
+    }
+    nav ul li a{
+        display:block;
+        padding:10px 0;
+        font-size:14px;
+    }
+    .hero{height:180px; font-size:24px;}
+    #menu .card, #galerie .card, #accueil .card{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <ul>
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+    Bienvenue au Restaurant 🍴
+</header>
+
+<!-- ACCUEIL -->
+<section id="accueil">
+    <h2>Bienvenue au Restaurant Élégant 🍴</h2>
+    <p>Savourez nos plats délicieux, frais et préparés avec passion.</p>
+    <img src="https://images.unsplash.com/photo-1528715471579-d3fda33a1f9f" alt="Restaurant Ambiance">
+</section>
+
+<!-- MENU -->
+<section id="menu">
+    <h2>Nos Menus</h2>
+    <p>Découvrez nos plats délicieux et variés.</p>
+    <div class="cards">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38" alt="Pizza">
+            <h3>Pizza Italienne</h3>
+            <p>Pizza fraîche et savoureuse</p>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d" alt="Burger">
+            <h3>Burger Gourmet</h3>
+            <p>Burger avec fromage et sauce spéciale</p>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c" alt="Salade">
+            <h3>Salade Fraîche</h3>
+            <p>Légumes bio et vinaigrette maison</p>
+        </div>
+    </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie">
+    <h2>Galerie</h2>
+    <div class="cards">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092" alt="Intérieur">
+            <h3>Intérieur du Restaurant</h3>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1555992336-03a23c15b8f7" alt="Terrasse">
+            <h3>Terrasse Extérieure</h3>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2>Contact</h2>
+    <p>Email : contact@resto.com</p>
+    <p>Téléphone : +261 38 42 920 84</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    &copy; 2026 Restaurant Élégant
+</footer>
+
+</body>
+</html>
